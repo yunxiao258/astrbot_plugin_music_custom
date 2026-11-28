@@ -40,12 +40,20 @@ class MusicStats:
                 src = self._legacy_nested_path
             if os.path.exists(src):
                 with open(src, "r", encoding="utf-8") as f:
-                    self.data = json.load(f)
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    self.data = loaded
+                else:
+                    self.data = {"songs": {}, "users": {}}
         except Exception:
             self.data = {"songs": {}, "users": {}}
-        # 兼容旧结构
-        self.data.setdefault("songs", {})
-        self.data.setdefault("users", {})
+        # 兼容旧结构并防御非法类型字段
+        if not isinstance(self.data, dict):
+            self.data = {"songs": {}, "users": {}}
+        if not isinstance(self.data.get("songs"), dict):
+            self.data["songs"] = {}
+        if not isinstance(self.data.get("users"), dict):
+            self.data["users"] = {}
 
     def save(self) -> None:
         try:

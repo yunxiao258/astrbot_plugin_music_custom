@@ -113,7 +113,7 @@ try:
 except ImportError:
     from hub_bridge import HUB_PROTOCOL_VERSION, emit_hub_event
 
-PLUGIN_VERSION = "1.9.2"
+PLUGIN_VERSION = "1.9.3"
 PLUGIN_AUTHOR = "云晓"
 
 
